@@ -45,6 +45,7 @@ Install everything with `python -m pip install -r ../requirements.txt` (numpy, m
 | `docs/design.txt` | encoding, fitness, GA and visualisation choices, with the evidence behind each |
 | `docs/build_guide.md` | both parts as a recipe: every choice, the current best setup and the exact formulas, enough to re-implement them by hand |
 | `docs/decisions.md` | every decision in the project, why it was made and what it changed, with numbers |
+| `docs/defence_guide.md` | the whole project as one story for the viva: rubric map, key numbers, likely questions with answers, demo commands |
 | `docs/ik_comparison.md` | option E: whole-body vs per-leg IK network, the full-range model, and the foot-path gaits |
 | `part2_nn/ik/` | option E: IK data, training, plots, PyTorch comparison, `gait_test.py` (real gaits through the networks), `foot_gait.py` (spider foot paths → gaits; the `foot`/`footwide` decoder) |
 
