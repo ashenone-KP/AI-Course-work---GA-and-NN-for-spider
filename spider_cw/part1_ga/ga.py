@@ -18,7 +18,7 @@ import numpy as np
 class GAConfig:
     pop_size: int = 100
     generations: int = 300             # generations of breeding after the random generation 0
-    # (gait walkers often only emerge after 60-200 generations of slow improvement, see docs/ga.txt)
+    # (gait walkers often only emerge after 60-200 generations of slow improvement, see docs/design.txt)
     selection: str = "tournament"      # "tournament" | "roulette"
     tournament_k: int = 3
     crossover: str = "blend"           # "uniform" | "two_point" | "blend" (BLX-alpha)
@@ -118,7 +118,9 @@ def gaussian_mutation(pop, rate, sigma, rng_span, rng):
     """Each gene mutates with probability `rate` by adding N(0, (sigma*range)^2).
     Gaussian: mostly small tweaks, occasionally larger jumps. Scaling by each gene's range makes one
     sigma meaningful for genes with very different units (0.4 rad amplitudes vs 2*pi phases).
-    The per-gene rate (~1/n_genes*4) changes a few genes per child, keeping most of what worked."""
+    The per-gene rate sets how many genes a child changes on average (rate x number of genes): about 2 keeps
+    most of what worked while still exploring. With 12 genes that needs ~0.2 (0.05 changes only 0.6 genes per
+    child, so most children are pure crossover); docs/design.txt section 4 measures this."""
     mask = rng.random(pop.shape) < rate
     return pop + mask * rng.normal(0.0, 1.0, pop.shape) * sigma * rng_span
 

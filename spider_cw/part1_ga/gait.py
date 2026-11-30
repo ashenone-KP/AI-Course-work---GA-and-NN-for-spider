@@ -4,7 +4,7 @@ Angles are Webots motor angles (SpiderOctopod.proto), so a decoded gait plays on
 Each frame is a 1x24 pose in the MATLAB leg order the spec uses: L1,L2,L3,L4,R4,R3,R2,R1, and per
 leg (hip, thigh, knee). MOTOR_NAMES gives the Webots device for each of the 24 columns.
 
-Gene layout (lessons from the first version, see docs/encoding.txt):
+Gene layout (lessons from the first version, see docs/design.txt section 2):
     chrom[0:12]   base pose of the LEFT legs L1..L4 (hip, thigh, knee). Right legs mirror them:
                   R_k = -L_k for all three joints (the proto's right joints turn the other way;
                   the stock standing pose is L thigh -1.07 / knee 0.58, R 1.07 / -0.58).

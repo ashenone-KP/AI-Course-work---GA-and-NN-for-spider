@@ -57,8 +57,19 @@ def jobs():
     return out
 
 
+def finished(name):
+    """True if the run reached its last generation. The trainer saves history.json after EVERY generation, so
+    the file alone also exists for a run that was killed part-way (timeout, crash, PC asleep)."""
+    path = os.path.join(ROOT, "outputs", name, "history.json")
+    if not os.path.exists(path):
+        return False
+    with open(path) as f:
+        return json.load(f)[-1]["gen"] == BASE["gens"]
+
+
 def run_one(name, args):
-    if os.path.exists(os.path.join(ROOT, "outputs", name, "history.json")):
+    """Run one configuration in a headless Webots unless it already finished; a half-finished run is redone."""
+    if finished(name):
         return f"{name}: already done"
     with open(os.path.join(WORLDS, "spider_world_1.wbt")) as f:
         world = f.read()
@@ -73,8 +84,7 @@ def run_one(name, args):
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=4 * 3600)
     finally:
         os.remove(path)
-    done = os.path.exists(os.path.join(ROOT, "outputs", name, "history.json"))
-    return f"{name}: {'done' if done else 'FAILED (no history.json)'}"
+    return f"{name}: {'done' if finished(name) else 'FAILED (did not reach the last generation)'}"
 
 
 def run(workers=9):
@@ -94,6 +104,8 @@ def summarise():
         for label, change in variants.items():
             hists = []
             for seed in SEEDS:
+                if not finished(run_name(change, seed)):     # never compare a half-finished run with full ones
+                    raise SystemExit(f"{run_name(change, seed)} did not finish: rerun python -m part1_ga.operator_experiments run")
                 with open(os.path.join(ROOT, "outputs", run_name(change, seed), "history.json")) as f:
                     hists.append(json.load(f))
             results[label] = hists

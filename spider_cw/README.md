@@ -98,6 +98,7 @@ Every run is kept in `outputs/`.
 - Over 20 cycles it walks 20.3 m, heading within 2°.
 - Two seeds found nearly the same genes, including a spider-like back-to-front ripple.
 - **Wider bounds** (`encoding=footwide`), widened only as far as the IK network stays accurate: `footwide_s2` walks **6.55 m in 4 cycles** with 2.5 m of sliding, and 33.3 m over 20 cycles within 1° of its heading.
+- **Keep `part2_nn/ik/` and `part2_nn/ik/ik_leg_model.npz` in this repo, unchanged.** A `foot`/`footwide` chromosome is decoded through them (`gait.decode` → `foot_gait.decode`). Without them those runs can't be decoded, plotted or replayed. If the per-leg network is retrained here, the saved foot chromosomes decode to different gaits from the ones that were scored. The other encodings (`shared`, `pushpi`, `steer`, `legs`) don't need Part 2. The standalone Part 2 lives in a separate repo.
 
 Known weaknesses (`docs/design.txt` §9):
 - Results vary a lot by seed.

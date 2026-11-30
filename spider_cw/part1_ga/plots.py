@@ -79,7 +79,8 @@ def plot_components(history, path):
 
 def plot_mutation_sigma(history, path):
     """Mutation step size per generation - evidence that the adaptive mutation is working
-    (sigma should shrink as the search converges, or jump back up when progress stalls)."""
+    (sigma shrinks as the run goes on and halves further while the best stalls; it steps back up as soon as
+    the best improves again, see ga.adaptive_sigma)."""
     fig, ax = plt.subplots(figsize=(8, 3.5))
     ax.plot(_col(history, "gen"), _col(history, "sigma"), lw=2, color="tab:purple")
     ax.set(xlabel="Generation", ylabel="Mutation sigma", title="Adaptive mutation step size")

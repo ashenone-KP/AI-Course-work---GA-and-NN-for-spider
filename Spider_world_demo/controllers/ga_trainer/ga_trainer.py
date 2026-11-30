@@ -357,6 +357,8 @@ def tune(trainer, run):
     chrom, cycles = np.array(saved["chromosome"]), trainer.opts["cycles"]
     if len(chrom) != gait.STEER_GENES:
         raise SystemExit(f"ga_trainer: tune needs a {gait.STEER_GENES}-gene (encoding=steer) run")
+    if cycles < 6:                # turn_rate fits the heading from cycle 4 on: it needs several cycles after that
+        raise SystemExit("ga_trainer: tune needs cycles >= 6 (the docs use cycles=12)")
 
     def rate(steer):
         c = chrom.copy()
