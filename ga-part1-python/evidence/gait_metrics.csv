@@ -1,0 +1,2 @@
+mean_foot_error,max_foot_error,max_floor_depth,min_planned_stance_legs,max_step_degrees,seam_step_degrees_before_refinement,seam_step_degrees
+0.0029260458039384253,0.011120744880496584,0.0018080575219732165,4,1.9078902404752942,2.2164878375888635,0.39563026857169703

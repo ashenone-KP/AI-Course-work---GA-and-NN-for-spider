@@ -1,0 +1,62 @@
+[
+  {
+    "cycles": 1,
+    "frames_per_cycle": 300,
+    "motors": 24,
+    "forward_m": 0.29128758671921773,
+    "lateral_m": 0.0005095371222849628,
+    "min_body_z_m_last_cycle": 0.4851543357168068,
+    "max_tilt_deg_last_cycle": 0.24204082682451772,
+    "rms_motor_error_rad_last_cycle": 0.013740990652994596
+  },
+  {
+    "cycles": 2,
+    "frames_per_cycle": 300,
+    "motors": 24,
+    "forward_m": 0.5872304451512693,
+    "lateral_m": 0.0014571343255128852,
+    "min_body_z_m_last_cycle": 0.4851539795536722,
+    "max_tilt_deg_last_cycle": 0.24205223693141237,
+    "rms_motor_error_rad_last_cycle": 0.013804629314290759
+  },
+  {
+    "cycles": 3,
+    "frames_per_cycle": 300,
+    "motors": 24,
+    "forward_m": 0.8831747289088882,
+    "lateral_m": 0.002501145095745921,
+    "min_body_z_m_last_cycle": 0.48515366504837776,
+    "max_tilt_deg_last_cycle": 0.24205155728066768,
+    "rms_motor_error_rad_last_cycle": 0.01380463378325494
+  },
+  {
+    "cycles": 4,
+    "frames_per_cycle": 300,
+    "motors": 24,
+    "forward_m": 1.1791203302243498,
+    "lateral_m": 0.0036428999233163294,
+    "min_body_z_m_last_cycle": 0.4851533467133448,
+    "max_tilt_deg_last_cycle": 0.2420507561343024,
+    "rms_motor_error_rad_last_cycle": 0.013804638431826718
+  },
+  {
+    "cycles": 5,
+    "frames_per_cycle": 300,
+    "motors": 24,
+    "forward_m": 1.4750602991776987,
+    "lateral_m": 0.004876107697389221,
+    "min_body_z_m_last_cycle": 0.4851530284592337,
+    "max_tilt_deg_last_cycle": 0.2420497757035459,
+    "rms_motor_error_rad_last_cycle": 0.013804639823260467
+  },
+  {
+    "cycles": 6,
+    "frames_per_cycle": 300,
+    "motors": 24,
+    "forward_m": 1.7710017282184392,
+    "lateral_m": 0.006210016566555177,
+    "min_body_z_m_last_cycle": 0.4851527729970359,
+    "max_tilt_deg_last_cycle": 0.242048900216798,
+    "rms_motor_error_rad_last_cycle": 0.013804643190788547
+  }
+]
