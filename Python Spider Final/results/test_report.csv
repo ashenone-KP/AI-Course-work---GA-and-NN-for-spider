@@ -1,0 +1,11 @@
+Check,Status
+300 finite 24-angle poses,PASS
+Joint limits,PASS
+Plotted legs match the fitness model,PASS
+Foot tracking,PASS
+Floor clearance,PASS
+At least four planned stance feet,PASS
+Cycle continuity,PASS
+Best fitness rises and elitism preserves it,PASS
+Matched operator trials,PASS
+"Webots motor limits, command speed and tracking",PASS

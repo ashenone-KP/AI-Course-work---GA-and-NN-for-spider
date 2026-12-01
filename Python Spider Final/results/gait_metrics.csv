@@ -1,0 +1,2 @@
+mean_foot_error,max_foot_error,max_floor_depth,min_planned_stance_legs,max_step_degrees,seam_step_degrees_before_refinement,seam_step_degrees,webots_max_foot_error_m,max_motor_speed_rad_s
+0.00285518855448079,0.01146061277213938,0.0020277659406034987,4,1.8007004642093825,2.0514557265040647,0.33677961960028596,0.005588829824539861,1.3362660093998169
