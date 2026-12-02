@@ -1,6 +1,8 @@
 # Course materials from the module page (not ours to publish) and a teammate's separate repository
 Info/
 Spider-Prototype-Alex/
+# The written report (submitted on Moodle, not published)
+report/
 
 # Python
 __pycache__/
@@ -8,10 +10,10 @@ __pycache__/
 
 # Webots per-world view state and previews (regenerated when a world is opened)
 *.wbproj
-Spider_world_demo/worlds/.*.jpg
+archive/Spider_world_demo/worlds/.*.jpg
 
 # Self-test output
-spider_cw/outputs/_plots_selftest/
+archive/spider_cw/outputs/_plots_selftest/
 archive/spider_cw_v1/outputs/_plots_selftest/
 
 # Recorded videos (ga_trainer replay=): too big for GitHub
